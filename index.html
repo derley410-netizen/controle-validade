@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Controle de Validade</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+</head>
+
+<body>
+
+<h1>📦 Controle de Validade</h1>
+
+<div class="dashboard">
+
+<div class="box">
+<h3>Total Produtos</h3>
+<span id="total">0</span>
+</div>
+
+<div class="box">
+<h3>⚠️ Vencendo</h3>
+<span id="vencendo">0</span>
+</div>
+
+<div class="box">
+<h3>❌ Vencidos</h3>
+<span id="vencidos">0</span>
+</div>
+
+</div>
+
+<h2>Entrada de Mercadoria</h2>
+
+<input id="nome" placeholder="Produto">
+
+<input id="quantidade" type="number" placeholder="Quantidade">
+
+<input id="validade" placeholder="DD/MM/AAAA">
+
+<label>
+<input type="checkbox" id="indeterminado">
+Validade indeterminada
+</label>
+
+<button onclick="salvar()">Salvar Produto</button>
+
+<button onclick="abrirScanner()">📷 Ler Código de Barras</button>
+
+<h2>Scanner</h2>
+
+<div id="reader"></div>
+
+<h2>Buscar</h2>
+
+<input id="busca" placeholder="Buscar produto" onkeyup="listar()">
+
+<div id="lista"></div>
+
+<br>
+
+<button onclick="exportar()">📊 Exportar Excel</button>
+<button onclick="backup()">💾 Backup</button>
+
+<script src="app.js"></script>
+<script src="scanner.js"></script>
+<script src="notificacoes.js"></script>
+<script src="relatorio.js"></script>
+<script src="backup.js"></script>
+
+</body>
+</html>
